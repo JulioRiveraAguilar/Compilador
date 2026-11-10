@@ -1,0 +1,4 @@
+int edad = 20;
+print("Cadena sin cerrar);
+int total = 3 @ 2;
+/* Comentario sin cerrar
