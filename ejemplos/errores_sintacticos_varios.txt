@@ -1,0 +1,4 @@
+int edad = ;
+float precio = 3.5;
+int cantidad = ;
+print(precio);
