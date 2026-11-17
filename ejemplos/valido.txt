@@ -1,0 +1,20 @@
+int edad = 20;
+float promedio = 8.5;
+str mensaje = "Mayor de edad";
+boolean activo = true;
+char inicial = 'A';
+double altura;
+int contador = 0, limite = 3;
+
+if (edad >= 18 && activo) {
+    print(mensaje);
+    int edad = 21;
+    print(edad);
+} else {
+    print("Menor de edad");
+}
+
+while (contador < limite) {
+    contador = contador + 1;
+}
+print(contador);
