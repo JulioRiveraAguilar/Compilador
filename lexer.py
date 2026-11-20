@@ -33,7 +33,7 @@ class Lexer:
         ('FLOAT_LITERAL',       r'(?:\d+\.\d+|\.\d+)(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+'),
         ('INT_LITERAL',         r'\d+'),
 
-        ('KEYWORD', r'\b(?:int|float|double|char|boolean|str|if|else|while|for|return|print|true|false)\b'),
+        ('KEYWORD', r'\b(?:int|float|double|char|boolean|str|string|void|if|else|while|for|return|print|true|false)\b'),
         ('ID',                  r'[A-Za-z_][A-Za-z0-9_]*'),
 
         ('OP_REL',              r'==|!=|<=|>=|<>|<|>'),
@@ -62,6 +62,8 @@ class Lexer:
         'char': 'PR_CHAR',
         'boolean': 'PR_BOOLEAN',
         'str': 'PR_STR',
+        'string': 'PR_STRING',
+        'void': 'PR_VOID',
         'if': 'PR_IF',
         'else': 'PR_ELSE',
         'while': 'PR_WHILE',
