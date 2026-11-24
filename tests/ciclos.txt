@@ -1,0 +1,16 @@
+int main() {
+    int suma = 0;
+    for (int i = 0; i < 5; i = i + 1) {
+        suma = suma + i;
+    }
+    int j = 2;
+    while (j > 0) {
+        j = j - 1;
+    }
+    if (suma == 10 && j == 0) {
+        imprimir(suma);
+    } else {
+        imprimir(0);
+    }
+    return 0;
+}

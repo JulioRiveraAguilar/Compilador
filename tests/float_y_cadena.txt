@@ -1,0 +1,9 @@
+float sumar(float x, int y) {
+    return x + y;
+}
+int main() {
+    float valor = sumar(1.5, 2);
+    string saludo = "Hola " + "mundo";
+    imprimir(saludo, valor);
+    return 0;
+}
