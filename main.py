@@ -8,7 +8,8 @@ from intermedio import IntermediateCodeGenerator, format_code, format_quads
 from mips import MipsGenerator
 
 
-# EJECUCIÓN DEL COMPILADOR
+# COMPILADOR
+
 def compile_source(source: str):
     tokens, lexical_errors = Lexer(source).tokenize()
     if lexical_errors:
@@ -19,13 +20,11 @@ def compile_source(source: str):
     analyzer = SemanticAnalyzer()
     table, semantic_errors = analyzer.analyze(ast)
     if semantic_errors:
-        return {'tokens': tokens, 'ast': ast, 'table': table,
-                'semantic_errors': semantic_errors}
+        return {'tokens': tokens, 'ast': ast, 'table': table, 'semantic_errors': semantic_errors}
     generator = IntermediateCodeGenerator()
     code = generator.generate(ast)
     assembly = MipsGenerator(code, generator.types, generator.return_types).generate()
-    return {'tokens': tokens, 'ast': ast, 'table': table,
-            'code': code, 'assembly': assembly}
+    return {'tokens': tokens, 'ast': ast, 'table': table, 'code': code, 'assembly': assembly}
 
 
 def main():
@@ -36,6 +35,7 @@ def main():
     parser.add_argument('--tabla', action='store_true')
     parser.add_argument('--intermedio', action='store_true')
     parser.add_argument('--cuadruplos', action='store_true')
+    parser.add_argument('--asm', action='store_true')
     parser.add_argument('--salida', '-o', help='Ruta del archivo .asm resultante')
     args = parser.parse_args()
     source_path = Path(args.archivo)
@@ -43,19 +43,15 @@ def main():
         print(f'No se encontró el archivo: {source_path}')
         return 1
     result = compile_source(source_path.read_text(encoding='utf-8'))
-
     print('ANÁLISIS LÉXICO')
     if args.tokens:
         for token in result['tokens']:
-            print(f'  {token.type:<19} {token.value!r} '
-                  f'[línea {token.line}, columna {token.column}]')
+            print(f'  {token.type:<19} {token.value!r} [línea {token.line}, columna {token.column}]')
     if result.get('lexical_errors'):
         for err in result['lexical_errors']:
-            print(f'  Error: {err.message}: {err.char!r} '
-                  f'[línea {err.line}, columna {err.column}]')
+            print(f'  Error: {err.message}: {err.char!r} [línea {err.line}, columna {err.column}]')
         return 1
     print(f"  Correcto: {len(result['tokens'])} tokens reconocidos.")
-
     print('\nANÁLISIS SINTÁCTICO')
     if result.get('syntax_errors'):
         for err in result['syntax_errors']:
@@ -64,7 +60,6 @@ def main():
     print(f"  Correcto: {len(result['ast'].children)} sentencias principales.")
     if args.ast:
         print(result['ast'].pretty())
-
     print('\nANÁLISIS SEMÁNTICO')
     if result.get('semantic_errors'):
         for err in result['semantic_errors']:
@@ -75,19 +70,19 @@ def main():
     print('  Correcto: sin errores semánticos.')
     if args.tabla:
         print(format_table(result['table']))
-
     print('\nCÓDIGO INTERMEDIO')
     print(f"  {len(result['code'])} cuádruplos generados.")
     if args.intermedio:
         print(format_code(result['code']))
     if args.cuadruplos:
         print(format_quads(result['code']))
-
     output_path = Path(args.salida) if args.salida else source_path.with_suffix('.asm')
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(result['assembly'], encoding='utf-8')
     print('\nCÓDIGO MIPS')
     print(f'  Archivo generado: {output_path}')
+    if args.asm:
+        print(result['assembly'], end='' if result['assembly'].endswith('\n') else '\n')
     return 0
 
 
