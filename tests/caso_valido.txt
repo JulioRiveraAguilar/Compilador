@@ -1,13 +1,12 @@
-int factorial(int n) {
-    if (n <= 1) {
-        return 1;
-    }
-    return n * factorial(n - 1);
+int promedio(int a, int b, int c) {
+    return (a + b + c) / 3;
 }
 
 int main() {
-    int numero = 4;
-    int resultado = factorial(numero);
+    int nota1 = 8;
+    int nota2 = 9;
+    int nota3 = 10;
+    int resultado = promedio(nota1, nota2, nota3);
     imprimir(resultado);
     return 0;
 }

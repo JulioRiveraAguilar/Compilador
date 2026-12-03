@@ -1,0 +1,37 @@
+ANÁLISIS LÉXICO
+  Correcto: 66 tokens reconocidos.
+
+ANÁLISIS SINTÁCTICO
+  Correcto: 2 sentencias principales.
+
+ANÁLISIS SEMÁNTICO
+  Correcto: sin errores semánticos.
+
+CÓDIGO INTERMEDIO
+  21 cuádruplos generados.
+#  | op       | arg1      | arg2    | resultado
+---+----------+-----------+---------+----------
+0  | call     | main      | 0       |
+1  | halt     |           |         |
+2  | func     | promedio  | a, b, c |
+3  | +        | a         | b       | __t1
+4  | +        | __t1      | c       | __t2
+5  | /        | __t2      | 3       | __t3
+6  | return   | __t3      |         |
+7  | end_func |           |         |
+8  | func     | main      |         |
+9  | =        | 8         |         | nota1
+10 | =        | 9         |         | nota2
+11 | =        | 10        |         | nota3
+12 | param    | nota1     |         |
+13 | param    | nota2     |         |
+14 | param    | nota3     |         |
+15 | call     | promedio  | 3       | __t4
+16 | =        | __t4      |         | resultado
+17 | param    | resultado |         |
+18 | call     | imprimir  | 1       |
+19 | return   | 0         |         |
+20 | end_func |           |         |
+
+CÓDIGO MIPS
+  Archivo generado: tests\caso_valido.asm

@@ -1,0 +1,8 @@
+int main() {
+    int a = 10;
+    int b = 0;
+    imprimir("Antes de dividir");
+    int resultado = a / b;
+    imprimir(resultado);
+    return 0;
+}
